@@ -56,5 +56,15 @@
   "publishConfig": {
     "registry": "http://localhost:4873",
     "access": "restricted"
+  },
+  "uilo": {
+    "titles": {
+      "zh-CN": "画布",
+      "en-US": "Canvas"
+    }
+  },
+  "dependencies": {
+    "@uilo/kit-tokens": "^0.1.1",
+    "@uilo/kit-style": "^0.1.0"
   }
 }

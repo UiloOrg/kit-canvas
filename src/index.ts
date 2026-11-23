@@ -1,56 +1,18 @@
-/** 图片加载选项。 */
-export interface LoadImageOptions {
-  /**
-   * CORS 模式；`null` 表示不设置。
-   * @default 'anonymous'
-   */
-  crossOrigin?: string | null;
-  /** 超时毫秒数；`0` 表示不限制。 */
-  timeout?: number;
-}
-
-/** 图片绘制到 canvas 的选项。 */
-export interface ImageToCanvasOptions {
-  /** 目标宽度，默认取图片自然宽度。 */
-  width?: number;
-  /** 目标高度，默认取图片自然高度。 */
-  height?: number;
-}
-
-/**
- * 加载图片，返回可绘制的 `HTMLImageElement`。
- * @param src 图片地址。
- * @param options CORS 与超时选项。
- */
-export const loadImage = (src: string, options: LoadImageOptions = {}): Promise<HTMLImageElement> => {
-  if (!src) return Promise.reject(new Error('Image source is required'));
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    const crossOrigin = options.crossOrigin === undefined ? 'anonymous' : options.crossOrigin;
-    if (crossOrigin) image.crossOrigin = crossOrigin;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const cleanup = (): void => {
-      image.onload = null;
-      image.onerror = null;
-      if (timer) clearTimeout(timer);
-    };
-    image.onload = () => {
-      cleanup();
-      resolve(image);
-    };
-    image.onerror = () => {
-      cleanup();
-      reject(new Error(`Failed to load image: ${src}`));
-    };
-    if (options.timeout && options.timeout > 0) {
-      timer = setTimeout(() => {
-        cleanup();
-        reject(new Error('Image load timed out'));
-      }, options.timeout);
-    }
-    image.src = src;
-  });
-};
+export { loadImage } from './image-loader';
+export type { LoadImageOptions } from './image-loader';
+export { renderImage, renderImageToBlob } from './image-renderer';
+export type {
+  ImageButtonListNode,
+  ImageCanvasItem,
+  ImageConfig,
+  ImageLayoutNode,
+  ImageListNode,
+  ImagePosition,
+  ImageRenderOptions,
+  ImageSize,
+  ImageTextListNode,
+  ImageTextNode,
+} from './image-config.types';
 
 /**
  * canvas 导出为 data URL。
@@ -115,6 +77,14 @@ export const downloadCanvas = async (
 ): Promise<void> => {
   downloadBlob(await canvasToBlob(canvas, type, quality), filename);
 };
+
+/** 图片绘制到 canvas 的选项。 */
+export interface ImageToCanvasOptions {
+  /** 目标宽度，默认取图片自然宽度。 */
+  width?: number;
+  /** 目标高度，默认取图片自然高度。 */
+  height?: number;
+}
 
 /**
  * 把图片绘制到新的 canvas。

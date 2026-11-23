@@ -6,7 +6,7 @@
 ## 定位
 
 - 包名：`@uilo/kit-canvas`，分类：`functions`
-- 能力：图片加载、canvas 导出 data URL / Blob、下载、绘制到 canvas；只做通用导出，不承载海报模板等业务绘制。
+- 能力：图片加载、按 JSON 配置渲染图片（文本/图片/按钮/列表）、导出 data URL / Blob、下载、绘制到 canvas；不承载具体业务模板内容。
 
 ## 命令
 
