@@ -1,5 +1,7 @@
 # @uilo/kit-canvas
 
+简体中文 | [English](https://github.com/UiloOrg/kit-canvas/blob/main/README.en.md)
+
 canvas 与图片的通用能力：加载图片、按 JSON 配置生成图片、导出 data URL / Blob、触发下载、绘制到 canvas。具体业务模板内容由调用方提供。
 
 ## 安装

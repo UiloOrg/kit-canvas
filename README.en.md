@@ -1,5 +1,7 @@
 # @uilo/kit-canvas
 
+[简体中文](https://github.com/UiloOrg/kit-canvas/blob/main/README.md) | English
+
 Generic canvas and image export helpers: load images, export data URLs / Blobs, trigger downloads and draw to canvas. Poster templates and other business drawing stay out of this package.
 
 ## Install
