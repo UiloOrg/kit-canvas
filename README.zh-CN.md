@@ -17,6 +17,230 @@ canvas 与图片的通用能力：加载图片、按 JSON 配置生成图片、�
 pnpm add @uilo/kit-canvas
 ```
 
+## 示例
+
+### 基础用法
+
+```vue
+<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+
+import { canvasToBlob, imageToCanvas, loadImage, renderImage } from '@uilo/kit-canvas';
+
+const preview = ref('');
+const meta = ref('');
+const error = ref('');
+
+onMounted(async () => {
+  try {
+    const dataUrl = await renderImage({
+      width: 360,
+      height: 180,
+      canvasConfig: [
+        { backgroundColor: '#eef0ff', position: [0, 0], size: [360, 180], borderRadius: 16 },
+        {
+          text: 'Uilo 画布',
+          position: [24, 28],
+          size: [280, 32],
+          fontSize: 22,
+          fontWeight: 'bold',
+        },
+        {
+          text: '按 JSON 配置生成图片',
+          position: [24, 76],
+          size: [312, 24],
+          fontSize: 14,
+          color: '#5b6472',
+        },
+        {
+          position: [24, 124],
+          button: [
+            {
+              text: '导出图片',
+              size: [96, 32],
+              backgroundColor: '#5e6ad2',
+              color: '#fff',
+              borderRadius: 8,
+              textAlign: 'center',
+            },
+          ],
+        },
+      ],
+    });
+    preview.value = dataUrl;
+    const canvas = imageToCanvas(await loadImage(dataUrl));
+    const blob = await canvasToBlob(canvas);
+    meta.value = `${canvas.width} × ${canvas.height} · ${Math.round(blob.size / 1024)} KB`;
+  } catch (reason) {
+    error.value = reason instanceof Error ? reason.message : String(reason);
+  }
+});
+</script>
+
+<template>
+  <div class="canvas-demo">
+    <img v-if="preview" class="canvas-demo__image" :src="preview" alt="按 JSON 配置生成的图片" />
+    <p v-if="error" class="canvas-demo__error">{{ error }}</p>
+    <p v-else-if="meta" class="canvas-demo__meta">导出的 PNG：{{ meta }}</p>
+    <p v-else class="canvas-demo__meta">正在渲染…</p>
+  </div>
+</template>
+
+<style scoped>
+.canvas-demo {
+  display: grid;
+  justify-items: start;
+  gap: var(--uilo-space-3);
+}
+
+.canvas-demo__image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--uilo-radius-lg);
+  border: 1px solid var(--uilo-color-border-subtle);
+}
+
+.canvas-demo__meta {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+}
+
+.canvas-demo__error {
+  margin: 0;
+  color: var(--uilo-color-state-danger);
+  font-size: var(--uilo-font-size-13);
+}
+</style>
+```
+
+### 功能示例
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import {
+  downloadBlob,
+  downloadCanvas,
+  imageToCanvas,
+  loadImage,
+  renderImage,
+  renderImageToBlob,
+  type ImageConfig,
+} from '@uilo/kit-canvas';
+
+const downloading = ref(false);
+
+const config: ImageConfig = {
+  width: 360,
+  height: 180,
+  canvasConfig: [
+    { backgroundColor: '#eef0ff', position: [0, 0], size: [360, 180], borderRadius: 16 },
+    {
+      text: 'Uilo 画布',
+      position: [24, 28],
+      size: [280, 32],
+      fontSize: 22,
+      fontWeight: 'bold',
+    },
+    {
+      text: '导出为 Blob 或 canvas 下载',
+      position: [24, 76],
+      size: [312, 24],
+      fontSize: 14,
+      color: '#5b6472',
+    },
+    {
+      position: [24, 124],
+      button: [
+        {
+          text: '下载',
+          size: [96, 32],
+          backgroundColor: '#5e6ad2',
+          color: '#fff',
+          borderRadius: 8,
+          textAlign: 'center',
+        },
+      ],
+    },
+  ],
+};
+
+const exportBlob = async () => {
+  if (downloading.value) return;
+  downloading.value = true;
+  try {
+    downloadBlob(await renderImageToBlob(config), 'uilo-card.png');
+  } finally {
+    downloading.value = false;
+  }
+};
+
+const exportCanvas = async () => {
+  if (downloading.value) return;
+  downloading.value = true;
+  try {
+    const canvas = imageToCanvas(await loadImage(await renderImage(config)), { width: 720 });
+    await downloadCanvas(canvas, 'uilo-card@2x.png');
+  } finally {
+    downloading.value = false;
+  }
+};
+</script>
+
+<template>
+  <div class="canvas-actions">
+    <button
+      type="button"
+      class="canvas-actions__button"
+      :disabled="downloading"
+      @click="exportBlob"
+    >
+      导出 Blob 下载
+    </button>
+    <button
+      type="button"
+      class="canvas-actions__button canvas-actions__button--ghost"
+      :disabled="downloading"
+      @click="exportCanvas"
+    >
+      绘制到 canvas 后下载
+    </button>
+  </div>
+</template>
+
+<style scoped>
+.canvas-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uilo-space-3);
+}
+
+.canvas-actions__button {
+  padding: var(--uilo-space-2) var(--uilo-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--uilo-radius-md);
+  background: var(--uilo-color-brand-600);
+  color: var(--uilo-color-text-inverse);
+  font-size: var(--uilo-font-size-13);
+  cursor: pointer;
+}
+
+.canvas-actions__button--ghost {
+  border-color: var(--uilo-color-border-subtle);
+  background: transparent;
+  color: var(--uilo-color-text-primary);
+}
+
+.canvas-actions__button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+</style>
+```
+
 ## 使用
 
 ```ts
