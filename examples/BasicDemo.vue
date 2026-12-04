@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { UImage } from '@uilo/kit-image';
 import { onMounted, ref } from 'vue';
 
 import { canvasToBlob, imageToCanvas, loadImage, renderImage } from '@uilo/kit-canvas';
@@ -10,36 +11,33 @@ const error = ref('');
 onMounted(async () => {
   try {
     const dataUrl = await renderImage({
-      width: 360,
-      height: 180,
+      width: 480,
+      height: 270,
       canvasConfig: [
-        { backgroundColor: '#eef0ff', position: [0, 0], size: [360, 180], borderRadius: 16 },
+        { backgroundColor: '#111827', position: [0, 0], size: [480, 270] },
+        { backgroundColor: '#38bdf8', position: [0, 0], size: [8, 270] },
         {
-          text: 'Uilo 画布',
-          position: [24, 28],
-          size: [280, 32],
-          fontSize: 22,
+          text: 'Canvas 图片',
+          position: [40, 56],
+          size: [320, 40],
+          fontSize: 32,
           fontWeight: 'bold',
+          color: '#f8fafc',
         },
         {
-          text: '按 JSON 配置生成图片',
-          position: [24, 76],
-          size: [312, 24],
-          fontSize: 14,
-          color: '#5b6472',
+          text: '用 JSON 描述图层与文本',
+          position: [40, 112],
+          size: [360, 24],
+          fontSize: 16,
+          color: '#94a3b8',
         },
+        { backgroundColor: '#1f2937', position: [40, 178], size: [400, 1] },
         {
-          position: [24, 124],
-          button: [
-            {
-              text: '导出图片',
-              size: [96, 32],
-              backgroundColor: '#5e6ad2',
-              color: '#fff',
-              borderRadius: 8,
-              textAlign: 'center',
-            },
-          ],
+          text: 'renderImage · imageToCanvas · canvasToBlob',
+          position: [40, 202],
+          size: [400, 20],
+          fontSize: 12,
+          color: '#64748b',
         },
       ],
     });
@@ -55,7 +53,13 @@ onMounted(async () => {
 
 <template>
   <div class="canvas-demo">
-    <img v-if="preview" class="canvas-demo__image" :src="preview" alt="按 JSON 配置生成的图片" />
+    <UImage
+      v-if="preview"
+      class="canvas-demo__image"
+      :src="preview"
+      fit="cover"
+      alt="按 JSON 配置生成的图片"
+    />
     <p v-if="error" class="canvas-demo__error">{{ error }}</p>
     <p v-else-if="meta" class="canvas-demo__meta">导出的 PNG：{{ meta }}</p>
     <p v-else class="canvas-demo__meta">正在渲染…</p>
@@ -70,10 +74,8 @@ onMounted(async () => {
 }
 
 .canvas-demo__image {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  border-radius: var(--uilo-radius-lg);
+  width: min(480px, 100%);
+  aspect-ratio: 16 / 9;
   border: 1px solid var(--uilo-color-border-subtle);
 }
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
 import { ref } from 'vue';
 
 import {
@@ -14,36 +15,32 @@ import {
 const downloading = ref(false);
 
 const config: ImageConfig = {
-  width: 360,
-  height: 180,
+  width: 480,
+  height: 270,
   canvasConfig: [
-    { backgroundColor: '#eef0ff', position: [0, 0], size: [360, 180], borderRadius: 16 },
+    { backgroundColor: '#0b1220', position: [0, 0], size: [480, 270] },
+    { backgroundColor: '#f59e0b', position: [0, 0], size: [480, 6] },
     {
-      text: 'Uilo 画布',
-      position: [24, 28],
-      size: [280, 32],
-      fontSize: 22,
+      text: '导出图片',
+      position: [40, 64],
+      size: [360, 40],
+      fontSize: 30,
       fontWeight: 'bold',
+      color: '#f8fafc',
     },
     {
-      text: '导出为 Blob 或 canvas 下载',
-      position: [24, 76],
-      size: [312, 24],
-      fontSize: 14,
-      color: '#5b6472',
+      text: 'Blob 下载或绘制到 canvas 后导出',
+      position: [40, 120],
+      size: [400, 24],
+      fontSize: 16,
+      color: '#94a3b8',
     },
     {
-      position: [24, 124],
-      button: [
-        {
-          text: '下载',
-          size: [96, 32],
-          backgroundColor: '#5e6ad2',
-          color: '#fff',
-          borderRadius: 8,
-          textAlign: 'center',
-        },
-      ],
+      text: 'PNG · DPR 3',
+      position: [40, 202],
+      size: [240, 20],
+      fontSize: 12,
+      color: '#64748b',
     },
   ],
 };
@@ -62,8 +59,8 @@ const exportCanvas = async () => {
   if (downloading.value) return;
   downloading.value = true;
   try {
-    const canvas = imageToCanvas(await loadImage(await renderImage(config)), { width: 720 });
-    await downloadCanvas(canvas, 'uilo-card@2x.png');
+    const canvas = imageToCanvas(await loadImage(await renderImage(config)));
+    await downloadCanvas(canvas, 'uilo-card-full.png');
   } finally {
     downloading.value = false;
   }
@@ -72,22 +69,10 @@ const exportCanvas = async () => {
 
 <template>
   <div class="canvas-actions">
-    <button
-      type="button"
-      class="canvas-actions__button"
-      :disabled="downloading"
-      @click="exportBlob"
-    >
-      导出 Blob 下载
-    </button>
-    <button
-      type="button"
-      class="canvas-actions__button canvas-actions__button--ghost"
-      :disabled="downloading"
-      @click="exportCanvas"
-    >
+    <UButton :loading="downloading" @click="exportBlob">导出 Blob 下载</UButton>
+    <UButton variant="secondary" :disabled="downloading" @click="exportCanvas">
       绘制到 canvas 后下载
-    </button>
+    </UButton>
   </div>
 </template>
 
@@ -96,26 +81,5 @@ const exportCanvas = async () => {
   display: flex;
   flex-wrap: wrap;
   gap: var(--uilo-space-3);
-}
-
-.canvas-actions__button {
-  padding: var(--uilo-space-2) var(--uilo-space-4);
-  border: 1px solid transparent;
-  border-radius: var(--uilo-radius-md);
-  background: var(--uilo-color-brand-600);
-  color: var(--uilo-color-text-inverse);
-  font-size: var(--uilo-font-size-13);
-  cursor: pointer;
-}
-
-.canvas-actions__button--ghost {
-  border-color: var(--uilo-color-border-subtle);
-  background: transparent;
-  color: var(--uilo-color-text-primary);
-}
-
-.canvas-actions__button:disabled {
-  cursor: progress;
-  opacity: 0.6;
 }
 </style>
