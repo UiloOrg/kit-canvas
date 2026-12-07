@@ -74,9 +74,9 @@ onMounted(async () => {
 }
 
 .canvas-demo__image {
-  width: min(480px, 100%);
+  width: min(var(--uilo-size-480), 100%);
   aspect-ratio: 16 / 9;
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
 }
 
 .canvas-demo__meta {
