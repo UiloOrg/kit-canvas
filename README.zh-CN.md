@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # 画布 @uilo/kit-canvas
 
 [English](https://github.com/UiloOrg/kit-canvas/blob/main/README.md) | 简体中文
@@ -98,9 +105,9 @@ onMounted(async () => {
 }
 
 .canvas-demo__image {
-  width: min(480px, 100%);
+  width: min(var(--uilo-size-480), 100%);
   aspect-ratio: 16 / 9;
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
 }
 
 .canvas-demo__meta {

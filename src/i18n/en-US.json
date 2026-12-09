@@ -1,0 +1,6 @@
+{
+  "meta.title": "Canvas",
+  "meta.description": "Generic canvas and image helpers: load images, render images from a JSON config, export data URLs / Blobs, trigger downloads and draw to canvas. Poster templates and other business drawing stay out of this package.",
+  "examples.BasicDemo": "Basic usage",
+  "examples.FeaturesDemo": "Features"
+}
