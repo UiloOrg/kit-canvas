@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-canvas/blob/main/README.
 
 Generic canvas and image helpers: load images, render images from a JSON config, export data URLs / Blobs, trigger downloads and draw to canvas. Poster templates and other business drawing stay out of this package.
 
-- Category：Functions
-- Since：0.1.1
-- Repository：[UiloOrg/kit-canvas](https://github.com/UiloOrg/kit-canvas)
-- Documentation：[uilo.dev/components/kit-canvas](https://uilo.dev/components/kit-canvas)
+- Category: Functions
+- Since: 0.1.3
+- Repository: [UiloOrg/kit-canvas](https://github.com/UiloOrg/kit-canvas)
+- Documentation: [uiloorg.github.io/kit/components/kit-canvas](https://uiloorg.github.io/kit/components/kit-canvas)
 
 ## Install
 
