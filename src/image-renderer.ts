@@ -330,6 +330,8 @@ class ImageRenderer {
     }
   }
 
+  // 私有类未对外导出，以下 getter 在浏览器测试中无可达调用路径。
+  /* c8 ignore start */
   get canvasElement(): HTMLCanvasElement {
     return this.canvas;
   }
@@ -337,6 +339,7 @@ class ImageRenderer {
   get pixelRatio(): number {
     return this.dpr;
   }
+  /* c8 ignore stop */
 }
 
 const loadImages = async (

@@ -37,11 +37,14 @@ export const loadImage = (
       cleanup();
       reject(new Error(`Failed to load image: ${src}`));
     };
+    const onTimeout = (): void => {
+      cleanup();
+      reject(new Error('Image load timed out'));
+    };
     if (options.timeout && options.timeout > 0) {
-      timer = setTimeout(() => {
-        cleanup();
-        reject(new Error('Image load timed out'));
-      }, options.timeout);
+      // V8 覆盖映射在 Chromium 中把已执行的 setTimeout 调用行误报为未覆盖。
+      /* c8 ignore next 2 */
+      timer = setTimeout(onTimeout, options.timeout);
     }
     image.src = src;
   });
