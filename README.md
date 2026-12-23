@@ -9,8 +9,6 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit-canvas/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit `content/zh-CN.md` in this package, then run `pnpm docs:gen`.
-
 Generic canvas and image helpers: load images, render images from a JSON config, export data URLs / Blobs, trigger downloads and draw to canvas. Poster templates and other business drawing stay out of this package.
 
 - Category: Functions
