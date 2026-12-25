@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
-    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://uiloorg.github.io/kit/brand/uilo-kit-lockup-dark.svg" />
+    <img src="https://uiloorg.github.io/kit/brand/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
   </picture>
 </p>
 
@@ -277,7 +277,7 @@ loadImage(src: string, options?: LoadImageOptions): Promise<HTMLImageElement>
 | `src`      | `string`           | —       | —           |
 | `options?` | `LoadImageOptions` | `{}`    | —           |
 
-**Returns**：`Promise<HTMLImageElement>`
+**Returns**: `Promise<HTMLImageElement>`
 
 #### `renderImage`
 
@@ -290,7 +290,7 @@ renderImage(config: ImageConfig, options?: ImageRenderOptions): Promise<string>
 | `config`   | `ImageConfig`        | —       | —           |
 | `options?` | `ImageRenderOptions` | `{}`    | —           |
 
-**Returns**：`Promise<string>`
+**Returns**: `Promise<string>`
 
 #### `renderImageToBlob`
 
@@ -303,7 +303,7 @@ renderImageToBlob(config: ImageConfig, options?: Omit<ImageRenderOptions, 'expor
 | `config`   | `ImageConfig`                             | —       | —           |
 | `options?` | `Omit<ImageRenderOptions, 'exportImage'>` | `{}`    | —           |
 
-**Returns**：`Promise<Blob>`
+**Returns**: `Promise<Blob>`
 
 #### `canvasToDataUrl`
 
@@ -317,7 +317,7 @@ canvasToDataUrl(canvas: HTMLCanvasElement, type?: string, quality?: number): str
 | `type?`    | `string`            | `'image/png'` | —           |
 | `quality?` | `number`            | —             | —           |
 
-**Returns**：`string`
+**Returns**: `string`
 
 #### `canvasToBlob`
 
@@ -331,7 +331,7 @@ canvasToBlob(canvas: HTMLCanvasElement, type?: string, quality?: number): Promis
 | `type?`    | `string`            | `'image/png'` | —           |
 | `quality?` | `number`            | —             | —           |
 
-**Returns**：`Promise<Blob>`
+**Returns**: `Promise<Blob>`
 
 #### `downloadBlob`
 
@@ -344,7 +344,7 @@ downloadBlob(blob: Blob, filename: string): void
 | `blob`     | `Blob`   | —       | —           |
 | `filename` | `string` | —       | —           |
 
-**Returns**：`void`
+**Returns**: `void`
 
 #### `downloadCanvas`
 
@@ -359,7 +359,7 @@ downloadCanvas(canvas: HTMLCanvasElement, filename: string, type?: string, quali
 | `type?`    | `string`            | `'image/png'` | —           |
 | `quality?` | `number`            | —             | —           |
 
-**Returns**：`Promise<void>`
+**Returns**: `Promise<void>`
 
 #### `imageToCanvas`
 
@@ -372,7 +372,7 @@ imageToCanvas(image: HTMLImageElement, options?: ImageToCanvasOptions): HTMLCanv
 | `image`    | `HTMLImageElement`     | —       | —           |
 | `options?` | `ImageToCanvasOptions` | `{}`    | —           |
 
-**Returns**：`HTMLCanvasElement`
+**Returns**: `HTMLCanvasElement`
 
 ### Type definitions
 

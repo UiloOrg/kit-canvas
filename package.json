@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-canvas",
   "version": "1.0.0",
-  "description": "Uilo canvas 导出与图像处理工具",
+  "description": "Uilo canvas export and image processing utilities",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
